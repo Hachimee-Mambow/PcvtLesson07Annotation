@@ -1,0 +1,49 @@
+@model PcvtLesson07Annotation.Models.PcvtMember
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>PcvtMember</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="PcvtUserName" class="control-label"></label>
+                <input asp-for="PcvtUserName" class="form-control" />
+                <span asp-validation-for="PcvtUserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PcvtPassword" class="control-label"></label>
+                <input asp-for="PcvtPassword" class="form-control" />
+                <span asp-validation-for="PcvtPassword" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PcvtEmail" class="control-label"></label>
+                <input asp-for="PcvtEmail" class="form-control" />
+                <span asp-validation-for="PcvtEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PcvtPhone" class="control-label"></label>
+                <input asp-for="PcvtPhone" class="form-control" />
+                <span asp-validation-for="PcvtPhone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
